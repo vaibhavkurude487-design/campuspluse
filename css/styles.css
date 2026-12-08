@@ -1,0 +1,204 @@
+/* CampusPulse Design System — Shared Styles & Theme Tokens */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark theme overrides mapped cleanly to CampusPulse dark tokens */
+html.dark body,
+html.dark .bg-light-surface {
+  background-color: #131411;
+  color: #E5E2DD;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #0E0E0C;
+}
+
+html.dark .bg-light-surface-container-low {
+  background-color: #1C1C19;
+}
+
+html.dark .bg-light-surface-container {
+  background-color: #20201D;
+}
+
+html.dark .bg-light-surface-container-high {
+  background-color: #2A2A27;
+}
+
+html.dark .text-light-on-surface {
+  color: #E5E2DD;
+}
+
+html.dark .bg-light-on-surface {
+  background-color: #E5E2DD;
+}
+
+html.dark .text-success {
+  color: #4ADE80;
+}
+
+html.dark .bg-success {
+  background-color: #22C55E;
+}
+
+html.dark .hover\:text-light-error:hover {
+  color: #FFB4AB;
+}
+
+html.dark .hover\:bg-light-error-container:hover {
+  background-color: #93000A;
+  color: #FFDAD6;
+}
+
+html.dark .hover\:border-light-secondary:hover {
+  border-color: #6BD8CB;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #DDC1B3;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #564338;
+}
+
+html.dark .border-light-outline {
+  border-color: #A48C7F;
+}
+
+html.dark .bg-light-primary {
+  background-color: #FFB68E;
+  color: #532200;
+}
+
+html.dark .text-light-on-primary {
+  color: #532200;
+}
+
+html.dark .text-light-primary {
+  color: #FFB68E;
+}
+
+html.dark .hover\:bg-light-primary-container:hover {
+  background-color: #E69A72;
+}
+
+html.dark .bg-light-secondary {
+  background-color: #6BD8CB;
+  color: #003732;
+}
+
+html.dark .text-light-on-secondary {
+  color: #003732;
+}
+
+html.dark .text-light-secondary {
+  color: #6BD8CB;
+}
+
+html.dark .bg-light-surface-variant {
+  background-color: #564338;
+  color: #DDC1B3;
+}
+
+html.dark .bg-light-error-container {
+  background-color: #93000A;
+  color: #FFDAD6;
+}
+
+html.dark .text-light-on-error-container {
+  color: #FFDAD6;
+}
+
+html.dark .text-light-error {
+  color: #FFB4AB;
+}
+
+html.dark .border-light-error {
+  border-color: #FFB4AB;
+}
+
+html.dark .bg-light-error {
+  background-color: #FFB4AB;
+  color: #690005;
+}
+
+html.dark .text-light-on-error {
+  color: #690005;
+}
+
+html.dark .bg-success-container {
+  background-color: #14532D;
+  color: #DCFCE7;
+}
+
+html.dark .text-on-success-container {
+  color: #DCFCE7;
+}
+
+html.dark .bg-warning-container {
+  background-color: #78350F;
+  color: #FEF3C7;
+}
+
+html.dark .text-on-warning-container {
+  color: #FEF3C7;
+}
+
+html.dark .hover\:bg-light-surface-container:hover {
+  background-color: #2A2A27;
+}
+
+html.dark .hover\:bg-light-surface-container-low:hover {
+  background-color: #20201D;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1C1C19;
+  color: #E5E2DD;
+  border-color: #564338;
+  color-scheme: dark;
+}
+
+html.dark input::placeholder {
+  color: #A48C7F;
+}
+
+/* Route SVG animation */
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.route-path-animated {
+  animation: routeDash 1.4s linear infinite;
+}
+
+/* Toast transition */
+.cp-toast {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+}

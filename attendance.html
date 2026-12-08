@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Attendance Management — CampusPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm border-b border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-30">
+      <a href="index.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface">CampusPulse</span>
+      </a>
+      <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobileBackdrop" class="hidden fixed inset-0 bg-light-scrim/40 z-40 lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-light-outline-variant bg-light-surface-container-low min-h-screen p-gutter-md fixed lg:sticky lg:top-0 lg:h-screen overflow-y-auto inset-y-0 left-0 z-50">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="index.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">CampusPulse</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant block">Student Portal</span>
+            </div>
+          </a>
+          <button id="closeMobileMenuBtn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant px-gutter-sm pb-gutter-xs">Academic Core</span>
+          <a href="index.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg">Student Dashboard</span>
+          </a>
+          <a href="attendance.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="font-body text-label-lg">Attendance Tracker</span>
+          </a>
+          <a href="navigation.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">map</span>
+            <span class="font-body text-label-lg">Campus Navigation</span>
+          </a>
+          <a href="gpa.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">calculate</span>
+            <span class="font-body text-label-lg">GPA Planner</span>
+          </a>
+        </nav>
+
+        <nav aria-label="Attendance sections" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant px-gutter-sm pb-gutter-xs">On This Page</span>
+          <a href="#add-subject-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span class="font-body text-body-sm">Add Subject</span>
+          </a>
+          <a href="#subjects-grid-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+            <span class="font-body text-body-sm">Subject Breakdown</span>
+          </a>
+          <a href="#chart-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-body text-body-sm">Attendance Chart</span>
+          </a>
+          <a href="#simulator-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-body text-body-sm">What-If Simulator</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Controls + Student Profile Card -->
+      <div class="flex flex-col gap-gutter-sm mt-gutter-lg">
+        <button id="themeToggleBtn" type="button" class="w-full inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span id="themeToggleIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            <span id="themeToggleLabel" class="font-body text-label-sm">Dark mode</span>
+          </span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">Theme</span>
+        </button>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div id="profileAvatar" class="w-10 h-10 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center font-headline text-title-md shrink-0">AM</div>
+            <div class="min-w-0">
+              <p id="sidebarStudentName" class="font-body text-label-lg text-light-on-surface truncate">Aarav Mehta</p>
+              <p id="sidebarStudentMeta" class="font-body text-body-sm text-light-on-surface-variant truncate">CSE · 3rd Year</p>
+            </div>
+          </div>
+          <button id="openProfileModalBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span class="font-body text-label-sm">Edit profile</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl max-w-[1280px] mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <p id="attSubtitle" class="font-body text-body-sm text-light-on-surface-variant">75% Minimum Requirement Monitor · Live Calculator</p>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">Smart Attendance Management</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Target</span>
+            <select id="attTargetSelect" aria-label="Target attendance percentage" class="border-0 bg-transparent py-0.5 pl-1 pr-6 font-mono text-mono-sm text-light-on-surface focus:ring-0">
+              <option value="70">70%</option>
+              <option value="75" selected>75%</option>
+              <option value="80">80%</option>
+              <option value="85">85%</option>
+            </select>
+          </label>
+          <button id="undoAttBtn" type="button" class="hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+            <span class="font-body text-label-sm">Undo</span>
+          </button>
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span class="font-body text-label-lg">Back to Dashboard</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Shortage Alert Banner -->
+      <div id="shortageBanner" role="alert" class="hidden rounded-md border border-light-error bg-light-error-container text-light-on-error-container p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">warning</span>
+        <div>
+          <p class="font-headline text-title-md">Attendance Shortage Alert</p>
+          <p id="shortageBannerText" class="font-body text-body-sm"></p>
+        </div>
+      </div>
+
+      <!-- Top 3-Metric Summary Strip -->
+      <section aria-label="Attendance statistics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Overall attendance</span>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">percent</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="overallPct" class="font-mono text-mono-metric text-light-on-surface tabular-nums">0.0%</span>
+            <span id="overallCounts" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 / 0 lectures</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div id="overallBar" class="h-2 rounded-full bg-light-secondary transition-all duration-surface-enter" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <span id="atRiskLabel" class="font-body text-label-sm text-light-on-surface-variant">Subjects at risk (&lt; 75%)</span>
+            <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">error_outline</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="atRiskCount" class="font-mono text-mono-metric text-light-error tabular-nums">0</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Need consecutive classes</span>
+          </div>
+          <span id="atRiskTargetFoot" class="font-body text-label-sm text-light-on-surface-variant">75% threshold required</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <span id="safeLabel" class="font-body text-label-sm text-light-on-surface-variant">Safe subjects (≥ 75%)</span>
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="safeCount" class="font-mono text-mono-metric text-success tabular-nums">0</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Meeting target</span>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-variant">Synced with Student Dashboard</span>
+        </article>
+      </section>
+
+      <!-- Add Subject Form Card -->
+      <section id="add-subject-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Add New Subject</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Enter total lectures conducted and lectures attended to calculate your 75% buffer or recovery plan.</p>
+        </div>
+
+        <form id="addSubjectForm" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end" novalidate>
+          <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Subject name</span>
+            <input id="subjectNameInput" type="text" placeholder="e.g., Artificial Intelligence" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Total conducted</span>
+            <input id="subjectTotalInput" type="number" min="0" placeholder="20" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Attended</span>
+            <input id="subjectAttendedInput" type="number" min="0" placeholder="16" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <div class="md:col-span-3">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-body text-label-lg">Add subject</span>
+            </button>
+          </div>
+        </form>
+        <p id="subjectErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+      </section>
+
+      <!-- Subject-wise Attendance Cards -->
+      <section id="subjects-grid-section" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Subject-wise Attendance</h2>
+            <span id="subjectCountLabel" class="font-body text-label-sm text-light-on-surface-variant">0 subjects</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded self-start sm:self-auto" role="tablist" aria-label="Filter subjects">
+            <button type="button" data-att-filter="all" class="att-filter-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">All</button>
+            <button type="button" data-att-filter="risk" class="att-filter-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">At Risk</button>
+            <button type="button" data-att-filter="safe" class="att-filter-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Safe</button>
+          </div>
+        </div>
+        <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- Visual Attendance Chart Comparison -->
+      <section id="chart-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Attendance Comparison Chart</h2>
+            <p id="chartSubtitle" class="font-body text-body-sm text-light-on-surface-variant">Visual comparison against the 75% minimum requirement (vertical marker at 75%).</p>
+          </div>
+          <div class="flex items-center gap-gutter-md font-body text-label-sm">
+            <span id="legendSafe" class="inline-flex items-center gap-gutter-xs text-success"><span class="w-3 h-3 rounded-full bg-success inline-block"></span>≥ 75% Safe</span>
+            <span id="legendRisk" class="inline-flex items-center gap-gutter-xs text-light-error"><span class="w-3 h-3 rounded-full bg-light-error inline-block"></span>&lt; 75% Shortage</span>
+          </div>
+        </div>
+        <div id="attendanceChart" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- What-If Attendance Simulator -->
+      <section id="simulator-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">What-If Lecture Simulator</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Preview how attending or missing upcoming classes affects a subject before updating your record.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Subject</span>
+            <select id="simSubjectSelect" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"></select>
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Attend next</span>
+            <input id="simAttendInput" type="number" min="0" max="50" value="2" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Miss next</span>
+            <input id="simMissInput" type="number" min="0" max="50" value="0" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+          </label>
+          <div id="simResultBox" class="md:col-span-4 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm flex flex-col justify-center">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Projected percentage</span>
+            <span id="simResultText" class="font-mono text-title-md text-light-on-surface tabular-nums">--</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit Subject Modal -->
+  <div id="editSubjectModal" class="hidden fixed inset-0 bg-light-scrim/50 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="editSubjectModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg w-full max-w-md flex flex-col gap-gutter-md shadow-sm">
+      <h2 id="editSubjectModalTitle" class="font-headline text-headline-md text-light-on-surface">Edit Subject</h2>
+      <form id="editSubjectForm" class="flex flex-col gap-gutter-md" novalidate>
+        <input type="hidden" id="editSubjectId">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Subject name</span>
+          <input id="editSubjectName" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Total conducted</span>
+            <input id="editSubjectTotal" type="number" min="0" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface">Attended</span>
+            <input id="editSubjectAttended" type="number" min="0" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+          </label>
+        </div>
+        <p id="editSubjectError" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex justify-end gap-gutter-sm">
+          <button id="cancelEditSubjectBtn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 bg-light-scrim/50 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg w-full max-w-md flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 id="profileModalTitle" class="font-headline text-headline-md text-light-on-surface">Edit Student Profile</h2>
+        <button id="closeProfileModalBtn" type="button" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="profileForm" class="flex flex-col gap-gutter-md" novalidate>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Full name</span>
+          <input id="profileNameInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Department</span>
+          <input id="profileDeptInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Year / Semester</span>
+          <input id="profileYearInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <p id="profileErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <button id="resetDemoDataBtn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-error hover:bg-light-error-container font-body text-label-sm">Reset demo data</button>
+          <div class="flex gap-gutter-sm">
+            <button id="cancelProfileBtn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+git<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Student Dashboard — CampusPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm border-b border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-30">
+      <a href="index.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface">CampusPulse</span>
+      </a>
+      <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobileBackdrop" class="hidden fixed inset-0 bg-light-scrim/40 z-40 lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-light-outline-variant bg-light-surface-container-low min-h-screen p-gutter-md fixed lg:sticky lg:top-0 lg:h-screen overflow-y-auto inset-y-0 left-0 z-50">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="index.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">CampusPulse</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant block">Student Portal</span>
+            </div>
+          </a>
+          <button id="closeMobileMenuBtn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant px-gutter-sm pb-gutter-xs">Academic Core</span>
+          <a href="index.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg">Student Dashboard</span>
+          </a>
+          <a href="attendance.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">fact_check</span>
+            <span class="font-body text-label-lg">Attendance Tracker</span>
+          </a>
+          <a href="navigation.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">map</span>
+            <span class="font-body text-label-lg">Campus Navigation</span>
+          </a>
+          <a href="gpa.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">calculate</span>
+            <span class="font-body text-label-lg">GPA Planner</span>
+          </a>
+        </nav>
+
+        <!-- Quick Jump Sections -->
+        <nav aria-label="Dashboard sections" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant px-gutter-sm pb-gutter-xs">On This Page</span>
+          <a href="#tasks-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm">Daily Tasks</span>
+          </a>
+          <a href="#timetable-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+            <span class="font-body text-body-sm">Class Timetable</span>
+          </a>
+          <a href="#deadlines-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_late</span>
+            <span class="font-body text-body-sm">Deadlines</span>
+          </a>
+          <a href="#study-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-sm">Study Planner</span>
+          </a>
+          <a href="#events-section" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span class="font-body text-body-sm">Upcoming Events</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Controls + Student Profile Card -->
+      <div class="flex flex-col gap-gutter-sm mt-gutter-lg">
+        <button id="themeToggleBtn" type="button" class="w-full inline-flex items-center justify-between px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span id="themeToggleIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            <span id="themeToggleLabel" class="font-body text-label-sm">Dark mode</span>
+          </span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">Theme</span>
+        </button>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div id="profileAvatar" class="w-10 h-10 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center font-headline text-title-md shrink-0">AM</div>
+            <div class="min-w-0">
+              <p id="sidebarStudentName" class="font-body text-label-lg text-light-on-surface truncate">Aarav Mehta</p>
+              <p id="sidebarStudentMeta" class="font-body text-body-sm text-light-on-surface-variant truncate">CSE · 3rd Year</p>
+            </div>
+          </div>
+          <button id="openProfileModalBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span class="font-body text-label-sm">Edit profile</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl max-w-[1280px] mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <p id="welcomeSubtitle" class="font-body text-body-sm text-light-on-surface-variant">Welcome back, Aarav Mehta · Computer Science &amp; Engineering</p>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">Smart Student Dashboard</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="attendance.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">fact_check</span>
+            <span class="font-body text-label-lg">Open Attendance</span>
+          </a>
+          <a href="navigation.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">map</span>
+            <span class="font-body text-label-lg">Campus Map</span>
+          </a>
+          <a href="gpa.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">calculate</span>
+            <span class="font-body text-label-lg">GPA Planner</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Top 4-Metric Summary Strip -->
+      <section aria-label="Daily overview metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Metric 1: Task Completion -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Task completion</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">task_alt</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="metricTaskPct" class="font-mono text-mono-metric text-light-on-surface tabular-nums">0%</span>
+            <span id="metricTaskCount" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 of 0 done</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div id="metricTaskBar" class="h-2 rounded-full bg-light-primary transition-all duration-surface-enter" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <!-- Metric 2: Attendance Overview -->
+        <a href="attendance.html" class="group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Attendance overview</span>
+            <span id="metricAttBadge" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">On track</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="metricAttPct" class="font-mono text-mono-metric text-light-on-surface tabular-nums">80.0%</span>
+            <span id="metricAttSub" class="font-body text-body-sm text-light-on-surface-variant">Across 5 subjects</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div id="metricAttBar" class="h-2 rounded-full bg-light-secondary transition-all duration-surface-enter" style="width: 80%;"></div>
+          </div>
+        </a>
+
+        <!-- Metric 3: Next Class -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="metricNextClassDayLabel" class="font-body text-label-sm text-light-on-surface-variant">Next scheduled class (Mon)</span>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">schedule</span>
+          </div>
+          <div>
+            <p id="metricNextClassTitle" class="font-headline text-title-md text-light-on-surface truncate">Data Structures &amp; Algorithms</p>
+            <p id="metricNextClassMeta" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09:00 AM · Room LH-101</p>
+          </div>
+          <span class="font-body text-label-sm text-light-primary">Target 75%+ attendance</span>
+        </article>
+
+        <!-- Metric 4: Semester GPA -->
+        <a href="gpa.html" class="group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Projected SGPA</span>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">calculate</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="metricGpaVal" class="font-mono text-mono-metric text-light-on-surface tabular-nums">0.00</span>
+            <span id="metricGpaSub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 credits</span>
+          </div>
+          <span id="metricCgpaLine" class="font-body text-label-sm text-light-secondary">CGPA 0.00 · Open planner</span>
+        </a>
+      </section>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column (7/12): Daily Tasks + Study Planner -->
+        <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Daily Tasks Card -->
+          <section id="tasks-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Daily Tasks</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Add, edit, or complete today's academic and personal tasks.</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs self-start sm:self-auto">
+                <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded" role="tablist" aria-label="Filter tasks">
+                  <button type="button" data-task-filter="all" class="task-filter-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">All</button>
+                  <button type="button" data-task-filter="active" class="task-filter-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Active</button>
+                  <button type="button" data-task-filter="completed" class="task-filter-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Done</button>
+                </div>
+                <button id="clearDoneTasksBtn" type="button" title="Clear completed tasks" class="hidden whitespace-nowrap shrink-0 px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-error font-body text-label-sm">Clear done</button>
+              </div>
+            </div>
+
+            <!-- Add Task Form -->
+            <form id="addTaskForm" class="flex flex-col sm:flex-row gap-gutter-sm" novalidate>
+              <input id="taskTitleInput" type="text" placeholder="Add a daily task (e.g., Finish DBMS lab sheet)" class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <select id="taskPriorityInput" aria-label="Task priority" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span class="font-body text-label-lg">Add task</span>
+              </button>
+            </form>
+            <p id="taskErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+
+            <!-- Task List -->
+            <ul id="taskList" class="flex flex-col gap-gutter-sm"></ul>
+          </section>
+
+          <!-- Daily Study Planner Card -->
+          <section id="study-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Daily Study Planner</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Block focused revision sessions and run a live study timer.</p>
+              </div>
+              <span id="studyTotalBadge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface tabular-nums">0m planned</span>
+            </div>
+
+            <!-- Built-in Focus Timer Strip -->
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="min-w-0">
+                  <span id="focusTimerLabel" class="font-body text-label-sm text-light-on-surface-variant block truncate">Focus Timer · General revision</span>
+                  <span id="focusTimerDisplay" class="font-mono text-mono-metric text-light-on-surface tabular-nums">25:00</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <button type="button" data-focus-mins="25" data-focus-name="Focus (25m)" class="focus-preset-btn px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm">25m</button>
+                  <button type="button" data-focus-mins="45" data-focus-name="Deep Work (45m)" class="focus-preset-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">45m</button>
+                  <button type="button" data-focus-mins="5" data-focus-name="Short Break (5m)" class="focus-preset-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">5m</button>
+                  <button id="focusStartPauseBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-body text-label-sm hover:opacity-90">
+                    <span id="focusStartPauseIcon" class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                    <span id="focusStartPauseText">Start</span>
+                  </button>
+                  <button id="focusResetBtn" type="button" aria-label="Reset focus timer" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div id="focusTimerBar" class="h-1.5 rounded-full bg-light-secondary transition-all duration-state-change" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <form id="addStudyForm" class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm" novalidate>
+              <input id="studyTopicInput" type="text" placeholder="Study topic (e.g., Graph Traversals)" class="sm:col-span-6 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input id="studyTimeInput" type="text" placeholder="06:00 PM" class="sm:col-span-3 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input id="studyDurationInput" type="number" min="10" max="240" placeholder="45 min" class="sm:col-span-3 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <div class="sm:col-span-12 flex items-center justify-between gap-gutter-sm">
+                <p id="studyErrorMsg" role="alert" class="font-body text-body-sm text-light-error"></p>
+                <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary hover:opacity-90 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span class="font-body text-label-sm">Add study block</span>
+                </button>
+              </div>
+            </form>
+
+            <ul id="studyList" class="flex flex-col gap-gutter-sm"></ul>
+          </section>
+
+        </div>
+
+        <!-- Right Column (5/12): Timetable, Deadlines, Events -->
+        <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Class Timetable Card -->
+          <section id="timetable-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Class Timetable</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Weekly schedule by day.</p>
+              </div>
+              <button id="toggleTimetableFormBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span class="font-body text-label-sm">Add class</span>
+              </button>
+            </div>
+
+            <!-- Day Tabs -->
+            <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Timetable days">
+              <button type="button" data-day="Mon" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm">Mon</button>
+              <button type="button" data-day="Tue" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Tue</button>
+              <button type="button" data-day="Wed" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Wed</button>
+              <button type="button" data-day="Thu" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Thu</button>
+              <button type="button" data-day="Fri" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Fri</button>
+              <button type="button" data-day="Sat" class="day-tab-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Sat</button>
+            </div>
+
+            <!-- Collapsible Add Class Form -->
+            <form id="addClassForm" class="hidden flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant" novalidate>
+              <input id="classSubjectInput" type="text" placeholder="Subject name (e.g., Machine Learning)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <input id="classTimeInput" type="text" placeholder="02:00 PM" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                <input id="classRoomInput" type="text" placeholder="Room CS-102" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              </div>
+              <p id="classErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+              <div class="flex justify-end gap-gutter-sm">
+                <button id="cancelClassBtn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Cancel</button>
+                <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm">Save class</button>
+              </div>
+            </form>
+
+            <ul id="timetableList" class="flex flex-col gap-gutter-sm"></ul>
+          </section>
+
+          <!-- Assignment Deadlines Card -->
+          <section id="deadlines-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Assignment Deadlines</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Track due dates and toggle reminders.</p>
+              </div>
+              <button id="toggleDeadlineFormBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span class="font-body text-label-sm">Add</span>
+              </button>
+            </div>
+
+            <form id="addDeadlineForm" class="hidden flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant" novalidate>
+              <input id="deadlineTitleInput" type="text" placeholder="Assignment title" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <input id="deadlineSubjectInput" type="text" placeholder="Subject (e.g., DBMS)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                <input id="deadlineDateInput" type="date" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              </div>
+              <p id="deadlineErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+              <div class="flex justify-end gap-gutter-sm">
+                <button id="cancelDeadlineBtn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Cancel</button>
+                <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm">Add deadline</button>
+              </div>
+            </form>
+
+            <ul id="deadlineList" class="flex flex-col gap-gutter-sm"></ul>
+          </section>
+
+          <!-- Upcoming Events Card -->
+          <section id="events-section" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Upcoming Campus Events</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Workshops, tech talks, and club meetups.</p>
+              </div>
+              <button id="toggleEventFormBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span class="font-body text-label-sm">Add</span>
+              </button>
+            </div>
+            <form id="addEventForm" class="hidden flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant" novalidate>
+              <input id="eventTitleInput" type="text" placeholder="Event title (e.g., AI Study Jam)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <input id="eventDateInput" type="text" placeholder="Dec 20 · 04:00 PM" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                <input id="eventVenueInput" type="text" placeholder="Central Library" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+              </div>
+              <p id="eventErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+              <div class="flex justify-end gap-gutter-sm">
+                <button id="cancelEventBtn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-body text-label-sm">Cancel</button>
+                <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-sm">Add event</button>
+              </div>
+            </form>
+            <ul id="eventsList" class="flex flex-col gap-gutter-sm"></ul>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 bg-light-scrim/50 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg w-full max-w-md flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 id="profileModalTitle" class="font-headline text-headline-md text-light-on-surface">Edit Student Profile</h2>
+        <button id="closeProfileModalBtn" type="button" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="profileForm" class="flex flex-col gap-gutter-md" novalidate>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Full name</span>
+          <input id="profileNameInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Department</span>
+          <input id="profileDeptInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Year / Semester</span>
+          <input id="profileYearInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <p id="profileErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <button id="resetDemoDataBtn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-error hover:bg-light-error-container font-body text-label-sm">Reset demo data</button>
+          <div class="flex gap-gutter-sm">
+            <button id="cancelProfileBtn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="editTaskModal" class="hidden fixed inset-0 bg-light-scrim/50 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="editTaskModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg w-full max-w-md flex flex-col gap-gutter-md shadow-sm">
+      <h2 id="editTaskModalTitle" class="font-headline text-headline-md text-light-on-surface">Edit Task</h2>
+      <form id="editTaskForm" class="flex flex-col gap-gutter-md" novalidate>
+        <input type="hidden" id="editTaskIdInput">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Task title</span>
+          <input id="editTaskTitleInput" type="text" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Priority</span>
+          <select id="editTaskPriorityInput" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <p id="editTaskErrorMsg" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex justify-end gap-gutter-sm">
+          <button id="cancelEditTaskBtn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
