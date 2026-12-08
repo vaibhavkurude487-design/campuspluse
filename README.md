@@ -18,3 +18,23 @@ CampusPulse brings daily student tasks, class timetables, assignment deadlines, 
 2. Run a static server from the project root:
    - `npx serve .`
    - or VS Code **Live Server** (`ritwickdey.LiveServer`) on `index.html`.
+
+## Problem Statement
+Students juggle attendance rules, deadlines, GPA goals and campus navigation across scattered tools, and new students struggle to find their way around campus.
+
+## Chosen Vertical
+Campus Environment
+
+## Solution
+CampusPulse is a single portal that combines a student dashboard (tasks, timetable, deadlines, study planner), an attendance tracker with a 75% target and what-if simulator, a GPA and grade planner, and a campus navigation map.
+
+## Approach
+Built as a lightweight multi-page web app with shared design tokens, shared storage logic and page-specific scripts, so it works instantly with no setup or backend.
+
+## Tech Stack
+HTML, CSS, JavaScript, Tailwind CSS, browser localStorage
+
+## Assumptions
+- Data is stored in the user's browser (localStorage), so it is private to each device.
+- Campus map locations and timetable data are sample data.
+- No real login is used; a demo profile is assumed.
